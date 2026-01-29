@@ -1,11 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, View, Pressable } from 'react-native';
+import { useState } from 'react';
 
 export default function App() {
+  const [count, setCount] = useState(0);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <Text style={styles.title}>King Counter 2</Text>
+        <Text style={styles.countText}>{count}</Text>
+        <Pressable
+          onPress={() => setCount(count + 1)}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed
+          ]}
+        >
+          <View style={styles.buttonCircle} />
+        </Pressable>
         <StatusBar style="auto" />
       </View>
     </SafeAreaView>
@@ -22,8 +34,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
-    fontSize: 24,
+  countText: {
+    fontSize: 80,
     fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  button: {
+    width: 200,
+    height: 200,
+  },
+  buttonCircle: {
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: 'red',
+  },
+  buttonPressed: {
+    opacity: 0.7,
   },
 });
